@@ -29,12 +29,12 @@ func (h *Hub) Run() {
 	for {
 		select {
 		case c := <-h.register:
-							// room_1
+			// room_1
 			members := h.rooms[c.room]
 			if members == nil {
 				// [*]->{} whcih holds a pointer and empty struct
 				members = make(map[*Client]struct{})
-				// room_1 = []	
+				// room_1 = []
 				h.rooms[c.room] = members
 			}
 			members[c] = struct{}{}
@@ -70,4 +70,5 @@ func (h *Hub) remove(c *Client) {
 	if len(members) == 0 {
 		delete(h.rooms, c.room)
 	}
+
 }
