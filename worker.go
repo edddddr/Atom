@@ -7,6 +7,7 @@ import (
 )
 
 func leaky() {
+
 	ch := make(chan int)
 	go func() {
 		v := <-ch // blocks forever: nobody will ever send
@@ -18,6 +19,7 @@ func main() {
 	for i := 0; i < 1000; i++ {
 		leaky()
 	}
+
 	time.Sleep(100 * time.Millisecond)
 	fmt.Println("goroutines:", runtime.NumGoroutine())
 }
